@@ -12,6 +12,7 @@ def main():
     dt = 0.0
     while True:
             log_state()
+            my_player.update(dt)
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     return
