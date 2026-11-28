@@ -1,9 +1,13 @@
+import ast
+import sys
 import pygame
 from player import Player
 from logger import log_state
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from astroids import Asteroid
 from asteroidfield import AsteroidField
+from logger import log_event
+from circleshape import CircleShape
 def main():
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -28,6 +32,11 @@ def main():
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     return
+            for astroid in asteroids:
+                if astroid.collides_with(my_player) == True:
+                    log_event("player_hit")
+                    print("Game over!")
+                    sys.exit()
 
 
             dt = clock.tick(60) /1000

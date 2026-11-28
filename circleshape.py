@@ -16,6 +16,13 @@ class CircleShape(pygame.sprite.Sprite):
         self.velocity = pygame.Vector2(0, 0)
         self.radius = radius
 
+    def collides_with(self, other: "CircleShape") -> bool:
+        distance = self.position.distance_to(other.position)
+        if (self.radius + other.radius) >= distance:
+            return True
+        else:
+            return False
+
     def draw(self, screen: pygame.Surface) -> None:
        pass
 
